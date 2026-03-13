@@ -1,0 +1,26 @@
+# Out-of-Distribution experiment config
+# Trained on CIFAR-10, tested on SVHN (street view house numbers)
+# SVHN has same 32x32 RGB format but very different distribution
+
+project:
+  name: uncertainty-classifier-cifar10-ood
+  seed: 42
+  device: auto
+
+data:
+  train_dataset: cifar10
+  ood_dataset: svhn
+  data_dir: ./outputs/data
+  batch_size: 128
+  num_workers: 2
+
+ood:
+  n_samples: 2000
+  expected_high_entropy: true
+  entropy_threshold: 0.5
+  variance_threshold: 0.01
+
+visualization:
+  figures_dir: ./outputs/figures
+  save_format: png
+  dpi: 150
